@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "atlas": "assets/models/player.glb",
+  "entry": "Move",
+  "parameters": [
+    {
+      "name": "planarSpeed",
+      "type": "float"
+    },
+    {
+      "name": "greet",
+      "type": "float"
+    }
+  ],
+  "states": [
+    {
+      "name": "Move",
+      "x": 0.0,
+      "y": 0.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "planarSpeed",
+        "motions": [
+          {
+            "clip": "idle"
+          },
+          {
+            "clip": "walk",
+            "threshold": 1.2,
+            "speed": 0.659
+          }
+        ]
+      }
+    }
+  ],
+  "transitions": [],
+  "layers": [
+    {
+      "name": "Wave",
+      "weight": 1.0,
+      "weightParam": "greet",
+      "mask": {
+        "asset": "assets/masks/right_arm.bonemask.json",
+        "meshSpace": true
+      },
+      "entry": "Wave",
+      "states": [
+        {
+          "name": "Wave",
+          "clip": "hand_raise",
+          "loop": true,
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "category": "templates",
+  "dependencies": {
+    "just_animator_editor": "^0.1.0-beta.1",
+    "just_rig_editor": "^0.1.0-beta.1",
+    "just_third_person_kit": "^0.2.1-beta.1",
+    "just_world_builder_kit": "^0.2.1-beta.1"
+  },
+  "id": "just_third_person_template",
+  "kind": "template",
+  "name": "Third Person Game",
+  "requires": {
+    "just_game_engine": "^2.0.0-dev.4"
+  },
+  "schema": 1,
+  "version": "0.1.0"
+}

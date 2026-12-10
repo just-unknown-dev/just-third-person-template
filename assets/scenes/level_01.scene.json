@@ -1,0 +1,4407 @@
+{
+  "version": 11,
+  "name": "level_01",
+  "mode": "3d",
+  "entities": [
+    {
+      "name": "Ground",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ground.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 40.0,
+              "y": 1.0,
+              "z": 40.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.5,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sun",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -12.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": -2.6627646552380657,
+              "y": 11.182498243775848,
+              "z": -5.946510487792859
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Light3DComponent",
+          "fields": {
+            "kind": "directional",
+            "color": 4294964448,
+            "intensity": 0.9,
+            "range": 0.0,
+            "innerConeAngle": 0.0,
+            "outerConeAngle": 0.7853981633974483
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sky",
+      "parentName": null,
+      "components": [
+        {
+          "type": "EnvironmentComponent",
+          "fields": {
+            "sky": true,
+            "zenith": 4282076282,
+            "horizon": 4294092378,
+            "ground": 4283054902,
+            "background": 4279242772,
+            "ambientSky": 4285426319,
+            "ambientGround": 4283054640,
+            "exposure": 0.9,
+            "fog": true,
+            "fogColor": 4291351260,
+            "fogDensity": 0.012,
+            "fogStart": 25.0,
+            "reflections": true,
+            "reflectionStrength": 1.0,
+            "skybox": "",
+            "skyboxBlur": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ambience",
+      "parentName": null,
+      "components": [
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/wind.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.0,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "ambient",
+            "is3D": false,
+            "minDistance": 1.0,
+            "maxDistance": 50.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Music",
+      "parentName": null,
+      "components": [
+        {
+          "type": "AudioStreamComponent",
+          "fields": {
+            "streamPath": "assets/audio/music.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.2,
+            "channel": "music",
+            "fadeIn": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Player",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "idle",
+            "speed": 0.4,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "AnimatorComponent",
+          "fields": {
+            "graphPath": "assets/animators/player.animator.json",
+            "enabled": true,
+            "faceVelocity": false,
+            "applyRootMotion": false
+          }
+        },
+        {
+          "type": "CharacterBody3DComponent",
+          "fields": {
+            "radius": 0.3,
+            "height": 1.8,
+            "maxSlopeAngle": 0.8726646259971648,
+            "stepHeight": 0.4,
+            "stickToFloor": 0.5,
+            "mass": 70.0,
+            "pushStrength": 100.0,
+            "gravityScale": 1.0,
+            "useGravity": true,
+            "layer": 0,
+            "detectable": true
+          }
+        },
+        {
+          "type": "ThirdPersonControllerComponent",
+          "fields": {
+            "walkSpeed": 2.0,
+            "sprintSpeed": 4.5,
+            "crouchSpeed": 1.0,
+            "crouchHeight": 1.5,
+            "acceleration": 30.0,
+            "airAcceleration": 8.0,
+            "jumpSpeed": 6.5,
+            "jumpDelay": 0.15,
+            "coyoteTime": 0.12,
+            "jumpBuffer": 0.12,
+            "turnSpeed": 12.0,
+            "facingOffset": 3.141592653589793,
+            "fallLimit": 40.0,
+            "moveAction": "move",
+            "jumpAction": "jump",
+            "sprintAction": "sprint",
+            "crouchAction": "crouch"
+          }
+        },
+        {
+          "type": "ThirdPersonCombatComponent",
+          "fields": {
+            "combosPath": "assets/models/player.combos.json",
+            "punchAction": "punch",
+            "kickAction": "kick",
+            "punchChain": "punch_combo",
+            "kickChain": "kick_combo",
+            "guardTime": 4.0
+          }
+        },
+        {
+          "type": "InputComponent",
+          "fields": {
+            "playerIndex": 0
+          }
+        },
+        {
+          "type": "AudioListenerComponent",
+          "fields": {
+            "atCamera": false,
+            "faceCamera": true
+          }
+        },
+        {
+          "type": "FootPlacement3DComponent",
+          "fields": {
+            "probeUp": 0.5,
+            "probeDown": 0.75,
+            "maxPelvisDrop": 0.4,
+            "alignToGround": true,
+            "maxTilt": 30.0,
+            "smoothing": 0.08,
+            "weight": 1.0,
+            "weightParam": "",
+            "order": 0
+          }
+        },
+        {
+          "type": "LookAt3DComponent",
+          "fields": {
+            "target": {
+              "name": "Dummy"
+            },
+            "bones": [],
+            "clampDegrees": 60.0,
+            "maxAngleDegrees": 110.0,
+            "maxDistance": 6.0,
+            "smoothing": 0.15,
+            "weight": 1.0,
+            "weightParam": "",
+            "order": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camera",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -3.0,
+              "z": -6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "VirtualCameraComponent",
+          "fields": {
+            "priority": 10,
+            "enabled": true,
+            "standbyUpdate": "never",
+            "follow": {
+              "name": "Player"
+            },
+            "zoom": 1.0,
+            "dutch": 0.0,
+            "projection": "perspective",
+            "fieldOfView": 1.0471975511965976,
+            "nearClip": 0.1,
+            "farClip": 300.0
+          }
+        },
+        {
+          "type": "OrbitFollowComponent",
+          "fields": {
+            "distance": 6.0,
+            "minDistance": 1.0,
+            "maxDistance": 12.0,
+            "yaw": 0.0,
+            "pitch": -0.35,
+            "minPitch": -1.3,
+            "maxPitch": 0.6,
+            "pivot": {
+              "x": 0.0,
+              "y": -1.4,
+              "z": 0.0
+            },
+            "shoulder": 0.0,
+            "damping": 0.05
+          }
+        },
+        {
+          "type": "ThirdPersonCameraComponent",
+          "fields": {
+            "sensitivity": 1.0,
+            "invertY": false,
+            "zoomSpeed": 1.5,
+            "zoomAction": "zoom"
+          }
+        },
+        {
+          "type": "CameraCollision3DComponent",
+          "fields": {
+            "radius": 0.2,
+            "minDistance": 0.3,
+            "recover": 0.35,
+            "layerMask": 65535,
+            "offset": {
+              "x": 0.0,
+              "y": -1.5,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -0.25,
+              "z": 4.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 0.5,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -0.5,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 1.0,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -0.75,
+              "z": 8.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 1.5,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 4",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -1.0,
+              "z": 10.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 2.0,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ledge",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -1.25,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.0,
+              "y": 2.5,
+              "z": 6.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lift",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -0.5,
+              "y": -2.299999952316284,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 3.0,
+              "y": 0.4,
+              "z": 3.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/platform.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "MovingPlatform3DComponent",
+          "fields": {
+            "travel": {
+              "x": -9.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "speed": 2.5,
+            "wait": 1.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/lift_motor.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.55,
+            "pitch": 1.0,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 1.5,
+            "maxDistance": 25.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 1.0,
+            "farCutoff": 1500.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Island",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -14.0,
+              "y": -1.25,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.0,
+              "y": 2.5,
+              "z": 6.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkpoint",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -14.0,
+              "y": -3.5,
+              "z": 16.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/flag.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.5,
+              "y": 2.0,
+              "z": 1.5
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Checkpoint3DComponent",
+          "fields": {
+            "order": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ramp",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 9.0,
+              "y": -0.75,
+              "z": -8.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -3.141592653589793,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Ramp3DComponent",
+          "fields": {
+            "width": 3.0,
+            "height": 1.5,
+            "depth": 4.0,
+            "material": "",
+            "color": 4287609054,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stairs",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.5,
+              "y": -0.75,
+              "z": -7.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -3.141592653589793,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Stairs3DComponent",
+          "fields": {
+            "width": 3.0,
+            "height": 1.5,
+            "depth": 3.0,
+            "steps": 5,
+            "material": "",
+            "color": 4292919447,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Arch",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -1.0,
+              "y": -1.3,
+              "z": -7.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Arch3DComponent",
+          "fields": {
+            "radius": 2.6,
+            "thickness": 0.4,
+            "depth": 0.8,
+            "angle": 3.141592653589793,
+            "segments": 16,
+            "smooth": true,
+            "material": "",
+            "color": 4291403996,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pillar",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -5.5,
+              "y": -1.5,
+              "z": -8.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cylinder3DComponent",
+          "fields": {
+            "radius": 0.5,
+            "height": 3.0,
+            "segments": 24,
+            "smooth": true,
+            "material": "",
+            "color": 4289773253,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hexagon",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.5,
+              "y": -0.2,
+              "z": -7.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Polygon3DComponent",
+          "fields": {
+            "points": [
+              {
+                "dx": 1.6,
+                "dy": 0.0
+              },
+              {
+                "dx": 0.8000000000000003,
+                "dy": 1.3856406460551018
+              },
+              {
+                "dx": -0.7999999999999997,
+                "dy": 1.385640646055102
+              },
+              {
+                "dx": -1.6,
+                "dy": 1.9594348786357652e-16
+              },
+              {
+                "dx": -0.8000000000000007,
+                "dy": -1.3856406460551016
+              },
+              {
+                "dx": 0.8000000000000003,
+                "dy": -1.3856406460551018
+              }
+            ],
+            "height": 0.4,
+            "material": "",
+            "color": 4286695300,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Push Cube",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 1.5,
+              "y": -0.4000000059604645,
+              "z": -3.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 0.8,
+            "height": 0.8,
+            "depth": 0.8,
+            "material": "",
+            "color": 4294937189,
+            "metallic": 0.0,
+            "roughness": 0.5,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 10.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ball",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -2.5,
+              "y": -0.3499999940395355,
+              "z": -3.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Sphere3DComponent",
+          "fields": {
+            "radius": 0.35,
+            "segments": 32,
+            "rings": 16,
+            "smooth": true,
+            "material": "",
+            "color": 4283417591,
+            "metallic": 0.2,
+            "roughness": 0.3,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 3.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.4,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orb",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.5,
+              "y": -1.4,
+              "z": -7.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Sphere3DComponent",
+          "fields": {
+            "radius": 0.3,
+            "segments": 32,
+            "rings": 16,
+            "smooth": true,
+            "material": "",
+            "color": 4294964637,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4294959234,
+            "emissionStrength": 3.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/orb_hum.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.8,
+            "pitch": 1.0,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 1.0,
+            "maxDistance": 14.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 1200.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -3.0,
+              "y": -0.5,
+              "z": 3.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 15.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -3.4000000953674316,
+              "y": -1.5,
+              "z": 3.200000047683716
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {
+              "*": "assets/materials/temple_stone_worn.material.json"
+            },
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 15.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -4.5,
+              "y": -0.5,
+              "z": 4.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 15.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blockout",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ChildrenComponent",
+          "fields": {
+            "childIds": [
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cube_4",
+      "parentName": "Blockout",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -2.25,
+              "z": 8.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 1.0,
+            "height": 1.0,
+            "depth": 1.0,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 26,
+            "inheritTransform": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cube_5",
+      "parentName": "Blockout",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 7.25,
+              "y": -1.5,
+              "z": 4.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 1.0,
+            "height": 1.0,
+            "depth": 1.0,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 26,
+            "inheritTransform": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cube_6",
+      "parentName": "Blockout",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 2.25,
+              "y": -2.0,
+              "z": 2.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 1.0,
+            "height": 1.0,
+            "depth": 1.0,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 26,
+            "inheritTransform": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cube_7",
+      "parentName": "Blockout",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 5.5,
+              "y": -1.25,
+              "z": 3.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 1.0,
+            "height": 1.0,
+            "depth": 1.0,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 26,
+            "inheritTransform": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cube_8",
+      "parentName": "Blockout",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -6.25,
+              "z": 6.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 1.0,
+            "height": 1.0,
+            "depth": 1.0,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 26,
+            "inheritTransform": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 6",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -14.0,
+              "y": -3.5,
+              "z": 12.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.16,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 7",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -15.0,
+              "y": -3.5,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.2,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "World Builder",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ChildrenComponent",
+          "fields": {
+            "childIds": [
+              35,
+              38,
+              41
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lamp 1",
+      "parentName": "World Builder",
+      "prefab": {
+        "path": "assets/prefabs/lamp_post.prefab.json",
+        "overrides": [
+          {
+            "target": "post",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": -6.0,
+              "y": 0.0,
+              "z": -11.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lamp 2",
+      "parentName": "World Builder",
+      "prefab": {
+        "path": "assets/prefabs/lamp_post.prefab.json",
+        "overrides": [
+          {
+            "target": "post",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": 4.0,
+              "y": 0.0,
+              "z": -19.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hut",
+      "parentName": "World Builder",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 10.0,
+              "y": 0.0,
+              "z": 10.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "GridTiles3DComponent",
+          "fields": {
+            "library": "assets/tiles/blocks.meshlib.json",
+            "cells": "eJw9zMsNgDAMBNHxphFKoRQ+jVIZRtjW5vSkzDogEw7+lxmcI1mLC4jqtlFY4hl1J95U/cqX5YVqsY96sdyt6u6RrO4+fc4nww==",
+            "castShadows": true,
+            "maxDistance": 0.0
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 34,
+            "inheritTransform": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Route",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.2,
+              "z": -10.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Spline3DComponent",
+          "fields": {
+            "points": [
+              {
+                "p": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "p": [
+                  4.0,
+                  -1.3,
+                  4.0
+                ]
+              },
+              {
+                "p": [
+                  0.0,
+                  -2.8,
+                  8.0
+                ]
+              }
+            ],
+            "closed": false,
+            "interpolation": "catmullRom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Route platform",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.20000000298023224,
+              "z": -10.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 3.0,
+            "height": 0.4,
+            "depth": 3.0,
+            "material": "",
+            "color": 4289758554,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "PathFollower3DComponent",
+          "fields": {
+            "path": {
+              "name": "Route"
+            },
+            "speed": 1.5,
+            "mode": "pingPong",
+            "wait": 1.5,
+            "startAt": 0.0,
+            "faceAlong": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stairs_0",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 14.125,
+              "y": -0.6749999999999989,
+              "z": 4.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Stairs3DComponent",
+          "fields": {
+            "width": 3.25,
+            "height": 1.25,
+            "depth": 2.5,
+            "steps": 10,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Block_0",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 16.75,
+              "y": -2.25,
+              "z": -1.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cube3DComponent",
+          "fields": {
+            "width": 3.0,
+            "height": 4.5,
+            "depth": 4.5,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Floor_0",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 9.964285714285714,
+              "y": -0.6749999999999983,
+              "z": -0.9642857142857143
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Polygon3DComponent",
+          "fields": {
+            "points": [
+              {
+                "dx": 0.2857142857142865,
+                "dy": 1.9642857142857144
+              },
+              {
+                "dx": -2.4642857142857135,
+                "dy": 0.9642857142857143
+              },
+              {
+                "dx": -2.4642857142857135,
+                "dy": -0.2857142857142857
+              },
+              {
+                "dx": -0.21428571428571352,
+                "dy": -0.0357142857142857
+              },
+              {
+                "dx": -0.7142857142857135,
+                "dy": -3.0357142857142856
+              },
+              {
+                "dx": 2.2857142857142865,
+                "dy": -1.7857142857142856
+              },
+              {
+                "dx": 2.25,
+                "dy": 1.25
+              }
+            ],
+            "height": 1.75,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Floor_1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 5.699999999999999,
+              "y": -6.918946409225464,
+              "z": -15.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Polygon3DComponent",
+          "fields": {
+            "points": [
+              {
+                "dx": 0.3000000000000007,
+                "dy": 0.0
+              },
+              {
+                "dx": -0.1999999999999993,
+                "dy": -0.5
+              },
+              {
+                "dx": -0.1999999999999993,
+                "dy": 0.0
+              },
+              {
+                "dx": 0.05000000000000071,
+                "dy": 0.25
+              },
+              {
+                "dx": 0.05000000000000071,
+                "dy": 0.25
+              }
+            ],
+            "height": 0.2,
+            "material": "",
+            "color": 4292205023,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -1.0,
+              "z": 7.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.0,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 4",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -2.5999999046325684,
+              "z": 10.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.08,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 5",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -3.5,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.12,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.0,
+              "y": -1.600000023841858,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.25,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 1.04,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coin 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -1.0,
+              "z": 4.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/coin.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.35,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Pickup3DComponent",
+          "fields": {
+            "value": 1,
+            "spinSpeed": 2.0,
+            "bobHeight": 0.15,
+            "bobSpeed": 2.0
+          }
+        },
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/coin_sparkle.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.35,
+            "pitch": 0.96,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "sfx",
+            "is3D": true,
+            "minDistance": 0.5,
+            "maxDistance": 7.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 3000.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "NPC 1",
+      "parentName": null,
+      "prefab": {
+        "path": "assets/prefabs/npc.prefab.json",
+        "overrides": [
+          {
+            "target": "npc",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": -9.0,
+              "y": 0.0,
+              "z": -1.5
+            }
+          },
+          {
+            "target": "npc",
+            "component": "TransformComponent",
+            "field": "rotation",
+            "value": {
+              "x": 0.0,
+              "y": -1.7359450042095235,
+              "z": 0.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NPC 2",
+      "parentName": null,
+      "prefab": {
+        "path": "assets/prefabs/npc.prefab.json",
+        "overrides": [
+          {
+            "target": "npc",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": 5.25,
+              "y": 0.0,
+              "z": -13.0
+            }
+          },
+          {
+            "target": "npc",
+            "component": "TransformComponent",
+            "field": "rotation",
+            "value": {
+              "x": 0.0,
+              "y": -4.632558994672452,
+              "z": 0.0
+            }
+          },
+          {
+            "target": "npc",
+            "component": "Npc3DComponent",
+            "field": "wanderRadius",
+            "value": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enemy 1",
+      "parentName": null,
+      "prefab": {
+        "path": "assets/prefabs/enemy.prefab.json",
+        "overrides": [
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": -9.5,
+              "y": 0.0,
+              "z": -9.5
+            }
+          },
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "rotation",
+            "value": {
+              "x": 0.0,
+              "y": -2.4472586665162117,
+              "z": 0.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enemy 2",
+      "parentName": null,
+      "prefab": {
+        "path": "assets/prefabs/enemy.prefab.json",
+        "overrides": [
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": 17.75,
+              "y": 0.0,
+              "z": -5.25
+            }
+          },
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "rotation",
+            "value": {
+              "x": 0.0,
+              "y": -0.8818719385800353,
+              "z": 0.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enemy 3",
+      "parentName": null,
+      "prefab": {
+        "path": "assets/prefabs/enemy.prefab.json",
+        "overrides": [
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "position",
+            "value": {
+              "x": 13.0,
+              "y": 0.0,
+              "z": 13.25
+            }
+          },
+          {
+            "target": "enemy",
+            "component": "TransformComponent",
+            "field": "rotation",
+            "value": {
+              "x": 0.0,
+              "y": -0.7583777142101837,
+              "z": 0.0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "editor": {
+    "designer": "world_builder",
+    "guides": [],
+    "bookmarks": {},
+    "modules": {}
+  }
+}

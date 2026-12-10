@@ -1,0 +1,194 @@
+{
+  "format": "just.meshlib",
+  "version": 2,
+  "cellSize": 2.0,
+  "lastId": 6,
+  "items": [
+    {
+      "id": 1,
+      "name": "Floor",
+      "shape": {
+        "type": "Cube3DComponent",
+        "fields": {
+          "width": 2.0,
+          "height": 0.2,
+          "depth": 2.0,
+          "material": "",
+          "color": 4288653491,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "shape",
+      "offset": [
+        0.0,
+        0.9,
+        0.0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Block",
+      "shape": {
+        "type": "Cube3DComponent",
+        "fields": {
+          "width": 2.0,
+          "height": 2.0,
+          "depth": 2.0,
+          "material": "",
+          "color": 4289773253,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "box"
+    },
+    {
+      "id": 3,
+      "name": "Wall",
+      "shape": {
+        "type": "Cube3DComponent",
+        "fields": {
+          "width": 2.0,
+          "height": 2.0,
+          "depth": 0.2,
+          "material": "",
+          "color": 4292332744,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "shape",
+      "offset": [
+        0.0,
+        0.0,
+        -0.9
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ramp",
+      "shape": {
+        "type": "Ramp3DComponent",
+        "fields": {
+          "width": 2.0,
+          "height": 2.0,
+          "depth": 2.0,
+          "material": "",
+          "color": 4288776319,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "shape"
+    },
+    {
+      "id": 5,
+      "name": "Stairs",
+      "shape": {
+        "type": "Stairs3DComponent",
+        "fields": {
+          "width": 2.0,
+          "height": 2.0,
+          "depth": 2.0,
+          "steps": 4,
+          "material": "",
+          "color": 4290554532,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "shape"
+    },
+    {
+      "id": 6,
+      "name": "Pillar",
+      "shape": {
+        "type": "Cylinder3DComponent",
+        "fields": {
+          "radius": 0.3,
+          "height": 2.0,
+          "segments": 24,
+          "smooth": true,
+          "material": "",
+          "color": 4291811548,
+          "metallic": 0.0,
+          "roughness": 0.75,
+          "emission": 4278190080,
+          "emissionStrength": 1.0,
+          "opacity": 1.0,
+          "unlit": false,
+          "texture": "",
+          "tiling": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "tileInMetres": false,
+          "castShadows": true,
+          "visible": true
+        }
+      },
+      "collision": "shape"
+    }
+  ]
+}

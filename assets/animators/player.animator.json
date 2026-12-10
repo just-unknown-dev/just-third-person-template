@@ -1,0 +1,1150 @@
+{
+  "version": 3,
+  "atlas": "assets/models/player.glb",
+  "entry": "Move",
+  "parameters": [
+    {
+      "name": "planarSpeed",
+      "type": "float",
+      "binding": "planarSpeed"
+    },
+    {
+      "name": "grounded",
+      "type": "bool",
+      "binding": "grounded"
+    },
+    {
+      "name": "crouching",
+      "type": "bool",
+      "binding": "crouching"
+    },
+    {
+      "name": "jumping",
+      "type": "bool",
+      "binding": "jumping"
+    },
+    {
+      "name": "striking",
+      "type": "bool",
+      "binding": "striking"
+    },
+    {
+      "name": "inCombat",
+      "type": "bool",
+      "binding": "inCombat"
+    },
+    {
+      "name": "punch_1",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_2",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_3",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_4",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_5",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_1",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_2",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_3",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_4",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_5",
+      "type": "trigger"
+    },
+    {
+      "name": "greet",
+      "type": "float"
+    },
+    {
+      "name": "winded",
+      "type": "bool"
+    },
+    {
+      "name": "dejected",
+      "type": "trigger"
+    },
+    {
+      "name": "jumpVariant",
+      "type": "float"
+    },
+    {
+      "name": "verticalSpeed",
+      "type": "float",
+      "binding": "verticalSpeed"
+    },
+    {
+      "name": "dodge",
+      "type": "trigger"
+    },
+    {
+      "name": "dodge_back",
+      "type": "trigger"
+    },
+    {
+      "name": "hit",
+      "type": "trigger"
+    },
+    {
+      "name": "dodging",
+      "type": "bool"
+    },
+    {
+      "name": "flinching",
+      "type": "bool"
+    }
+  ],
+  "states": [
+    {
+      "name": "Move",
+      "x": 0.0,
+      "y": 0.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "planarSpeed",
+        "motions": [
+          {
+            "clip": "idle"
+          },
+          {
+            "clip": "walk",
+            "threshold": 1.2,
+            "speed": 0.659
+          },
+          {
+            "clip": "walk",
+            "threshold": 2.0,
+            "speed": 1.099
+          },
+          {
+            "clip": "run",
+            "threshold": 4.5,
+            "speed": 0.755
+          }
+        ]
+      }
+    },
+    {
+      "name": "Winded",
+      "clip": "winded",
+      "x": 0.0,
+      "y": -160.0
+    },
+    {
+      "name": "Crouch",
+      "x": 0.0,
+      "y": 160.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "planarSpeed",
+        "motions": [
+          {
+            "clip": "idle"
+          },
+          {
+            "clip": "walk",
+            "threshold": 0.415,
+            "speed": 0.228
+          },
+          {
+            "clip": "walk",
+            "threshold": 1.0,
+            "speed": 0.549
+          }
+        ]
+      }
+    },
+    {
+      "name": "Jump",
+      "loop": false,
+      "x": 260.0,
+      "y": 80.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "jumpVariant",
+        "motions": [
+          {
+            "clip": "jump_takeoff_1"
+          },
+          {
+            "clip": "jump_takeoff_2",
+            "threshold": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rise",
+      "loop": false,
+      "x": 260.0,
+      "y": 240.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "jumpVariant",
+        "motions": [
+          {
+            "clip": "jump_rise_1"
+          },
+          {
+            "clip": "jump_rise_2",
+            "threshold": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fall",
+      "loop": false,
+      "x": 260.0,
+      "y": 400.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "jumpVariant",
+        "motions": [
+          {
+            "clip": "jump_fall_1"
+          },
+          {
+            "clip": "jump_fall_2",
+            "threshold": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Land",
+      "loop": false,
+      "x": 0.0,
+      "y": 400.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "jumpVariant",
+        "motions": [
+          {
+            "clip": "jump_land_1"
+          },
+          {
+            "clip": "jump_land_2",
+            "threshold": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dejected",
+      "clip": "dejected",
+      "loop": false,
+      "x": 260.0,
+      "y": -160.0
+    },
+    {
+      "name": "Guard",
+      "clip": "combat_idle",
+      "x": 520.0,
+      "y": 80.0
+    },
+    {
+      "name": "Bounce",
+      "clip": "combat_bounce",
+      "x": 520.0,
+      "y": 240.0
+    },
+    {
+      "name": "Dodge",
+      "clip": "dodge",
+      "loop": false,
+      "x": 520.0,
+      "y": 400.0
+    },
+    {
+      "name": "DodgeBack",
+      "clip": "dodge_back",
+      "loop": false,
+      "x": 520.0,
+      "y": 560.0
+    },
+    {
+      "name": "Hit",
+      "clip": "hit",
+      "loop": false,
+      "x": 520.0,
+      "y": 720.0
+    },
+    {
+      "name": "punch_1",
+      "loop": false,
+      "x": 780.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_2",
+      "loop": false,
+      "x": 1000.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_3",
+      "loop": false,
+      "x": 1220.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_4",
+      "loop": false,
+      "x": 1440.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_5",
+      "loop": false,
+      "x": 1660.0,
+      "y": 0.0
+    },
+    {
+      "name": "kick_1",
+      "loop": false,
+      "x": 780.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_2",
+      "loop": false,
+      "x": 1000.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_3",
+      "loop": false,
+      "x": 1220.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_4",
+      "loop": false,
+      "x": 1440.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_5",
+      "loop": false,
+      "x": 1660.0,
+      "y": 160.0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "Jump",
+      "conditions": [
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.05
+    },
+    {
+      "from": "*",
+      "to": "Rise",
+      "conditions": [
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "verticalSpeed",
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "Rise",
+      "to": "Fall",
+      "conditions": [
+        {
+          "param": "verticalSpeed",
+          "op": "<=",
+          "value": 0
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "*",
+      "to": "Fall",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "Jump",
+      "to": "Land",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": "<",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.06
+    },
+    {
+      "from": "Jump",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": ">=",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Jump",
+      "to": "Crouch",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Rise",
+      "to": "Land",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": "<",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.06
+    },
+    {
+      "from": "Rise",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": ">=",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Rise",
+      "to": "Crouch",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Fall",
+      "to": "Land",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": "<",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.06
+    },
+    {
+      "from": "Fall",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "planarSpeed",
+          "op": ">=",
+          "value": 1.0
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Fall",
+      "to": "Crouch",
+      "conditions": [
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "jumping",
+          "op": "==",
+          "value": false
+        },
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.15
+    },
+    {
+      "from": "Land",
+      "to": "Move",
+      "conditions": [],
+      "hasExitTime": true,
+      "exitTime": 1.0,
+      "duration": 0.25
+    },
+    {
+      "from": "Land",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "planarSpeed",
+          "op": ">",
+          "value": 0.3
+        }
+      ],
+      "duration": 0.15
+    },
+    {
+      "from": "Land",
+      "to": "Crouch",
+      "conditions": [
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "Move",
+      "to": "Crouch",
+      "conditions": [
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "Crouch",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "crouching",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "Move",
+      "to": "Winded",
+      "conditions": [
+        {
+          "param": "winded",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.4
+    },
+    {
+      "from": "Winded",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "winded",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.3
+    },
+    {
+      "from": "*",
+      "to": "Dejected",
+      "conditions": [
+        {
+          "param": "dejected",
+          "op": "==",
+          "value": true
+        },
+        {
+          "param": "grounded",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 2,
+      "duration": 0.3
+    },
+    {
+      "from": "Dejected",
+      "to": "Move",
+      "conditions": [],
+      "hasExitTime": true,
+      "exitTime": 1.0,
+      "duration": 0.4
+    },
+    {
+      "from": "Dejected",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "planarSpeed",
+          "op": ">",
+          "value": 0.3
+        }
+      ],
+      "duration": 0.2
+    },
+    {
+      "from": "*",
+      "to": "punch_1",
+      "conditions": [
+        {
+          "param": "punch_1",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_2",
+      "conditions": [
+        {
+          "param": "punch_2",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_3",
+      "conditions": [
+        {
+          "param": "punch_3",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_4",
+      "conditions": [
+        {
+          "param": "punch_4",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_5",
+      "conditions": [
+        {
+          "param": "punch_5",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_1",
+      "conditions": [
+        {
+          "param": "kick_1",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_2",
+      "conditions": [
+        {
+          "param": "kick_2",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_3",
+      "conditions": [
+        {
+          "param": "kick_3",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_4",
+      "conditions": [
+        {
+          "param": "kick_4",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_5",
+      "conditions": [
+        {
+          "param": "kick_5",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "punch_1",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "punch_2",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "punch_3",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "punch_4",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "punch_5",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "kick_1",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "kick_2",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "kick_3",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "kick_4",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "kick_5",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.1
+    },
+    {
+      "from": "*",
+      "to": "Dodge",
+      "conditions": [
+        {
+          "param": "dodge",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "DodgeBack",
+      "conditions": [
+        {
+          "param": "dodge_back",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "Hit",
+      "conditions": [
+        {
+          "param": "hit",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.06,
+      "canTransitionToSelf": true
+    },
+    {
+      "from": "Dodge",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "dodging",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "DodgeBack",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "dodging",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "Hit",
+      "to": "Guard",
+      "conditions": [
+        {
+          "param": "flinching",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "Guard",
+      "to": "Bounce",
+      "conditions": [],
+      "hasExitTime": true,
+      "exitTime": 0.4,
+      "duration": 0.3
+    },
+    {
+      "from": "Guard",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "inCombat",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "Bounce",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "inCombat",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    }
+  ],
+  "layers": [
+    {
+      "name": "Wave",
+      "weight": 1.0,
+      "weightParam": "greet",
+      "mask": {
+        "asset": "assets/masks/right_arm.bonemask.json",
+        "meshSpace": true
+      },
+      "entry": "Wave",
+      "states": [
+        {
+          "name": "Wave",
+          "clip": "hand_raise",
+          "loop": true,
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "formatVersion": 1,
+  "name": "Lamp post",
+  "sceneFormat": 11,
+  "entities": [
+    {
+      "id": "post",
+      "name": "Lamp post",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pole",
+      "name": "Pole",
+      "parent": "post",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -1.5,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Cylinder3DComponent",
+          "fields": {
+            "radius": 0.08,
+            "height": 3.0,
+            "segments": 24,
+            "smooth": true,
+            "material": "",
+            "color": 4281812815,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4278190080,
+            "emissionStrength": 1.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "matchShape",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bulb",
+      "name": "Bulb",
+      "parent": "post",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -3.15,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Sphere3DComponent",
+          "fields": {
+            "radius": 0.22,
+            "segments": 32,
+            "rings": 16,
+            "smooth": true,
+            "material": "",
+            "color": 4294964164,
+            "metallic": 0.0,
+            "roughness": 0.75,
+            "emission": 4294959234,
+            "emissionStrength": 3.0,
+            "opacity": 1.0,
+            "unlit": false,
+            "texture": "",
+            "tiling": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "tileInMetres": false,
+            "castShadows": true,
+            "visible": true
+          }
+        }
+      ]
+    }
+  ]
+}

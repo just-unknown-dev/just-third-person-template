@@ -1,0 +1,500 @@
+{
+  "version": 3,
+  "atlas": "assets/models/player.glb",
+  "entry": "Move",
+  "parameters": [
+    {
+      "name": "planarSpeed",
+      "type": "float"
+    },
+    {
+      "name": "striking",
+      "type": "bool"
+    },
+    {
+      "name": "punch_1",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_2",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_3",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_4",
+      "type": "trigger"
+    },
+    {
+      "name": "punch_5",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_1",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_2",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_3",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_4",
+      "type": "trigger"
+    },
+    {
+      "name": "kick_5",
+      "type": "trigger"
+    },
+    {
+      "name": "dodge",
+      "type": "trigger"
+    },
+    {
+      "name": "dodge_back",
+      "type": "trigger"
+    },
+    {
+      "name": "hit",
+      "type": "trigger"
+    },
+    {
+      "name": "dodging",
+      "type": "bool"
+    },
+    {
+      "name": "flinching",
+      "type": "bool"
+    }
+  ],
+  "states": [
+    {
+      "name": "Move",
+      "x": 0.0,
+      "y": 0.0,
+      "blend": {
+        "type": "1d",
+        "parameter": "planarSpeed",
+        "motions": [
+          {
+            "clip": "combat_bounce"
+          },
+          {
+            "clip": "walk",
+            "threshold": 2.0,
+            "speed": 1.099
+          },
+          {
+            "clip": "run",
+            "threshold": 4.0,
+            "speed": 0.671
+          }
+        ]
+      }
+    },
+    {
+      "name": "punch_1",
+      "loop": false,
+      "x": 260.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_2",
+      "loop": false,
+      "x": 480.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_3",
+      "loop": false,
+      "x": 700.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_4",
+      "loop": false,
+      "x": 920.0,
+      "y": 0.0
+    },
+    {
+      "name": "punch_5",
+      "loop": false,
+      "x": 1140.0,
+      "y": 0.0
+    },
+    {
+      "name": "kick_1",
+      "loop": false,
+      "x": 260.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_2",
+      "loop": false,
+      "x": 480.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_3",
+      "loop": false,
+      "x": 700.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_4",
+      "loop": false,
+      "x": 920.0,
+      "y": 160.0
+    },
+    {
+      "name": "kick_5",
+      "loop": false,
+      "x": 1140.0,
+      "y": 160.0
+    },
+    {
+      "name": "Dodge",
+      "clip": "dodge",
+      "loop": false,
+      "x": 0.0,
+      "y": 200.0
+    },
+    {
+      "name": "DodgeBack",
+      "clip": "dodge_back",
+      "loop": false,
+      "x": 0.0,
+      "y": 360.0
+    },
+    {
+      "name": "Hit",
+      "clip": "hit",
+      "loop": false,
+      "x": 0.0,
+      "y": 520.0
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "punch_1",
+      "conditions": [
+        {
+          "param": "punch_1",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_2",
+      "conditions": [
+        {
+          "param": "punch_2",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_3",
+      "conditions": [
+        {
+          "param": "punch_3",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_4",
+      "conditions": [
+        {
+          "param": "punch_4",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "punch_5",
+      "conditions": [
+        {
+          "param": "punch_5",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_1",
+      "conditions": [
+        {
+          "param": "kick_1",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_2",
+      "conditions": [
+        {
+          "param": "kick_2",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_3",
+      "conditions": [
+        {
+          "param": "kick_3",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_4",
+      "conditions": [
+        {
+          "param": "kick_4",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "kick_5",
+      "conditions": [
+        {
+          "param": "kick_5",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "duration": 0.08
+    },
+    {
+      "from": "punch_1",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "punch_2",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "punch_3",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "punch_4",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "punch_5",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "kick_1",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "kick_2",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "kick_3",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "kick_4",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "kick_5",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "striking",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.12
+    },
+    {
+      "from": "*",
+      "to": "Dodge",
+      "conditions": [
+        {
+          "param": "dodge",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "DodgeBack",
+      "conditions": [
+        {
+          "param": "dodge_back",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.08
+    },
+    {
+      "from": "*",
+      "to": "Hit",
+      "conditions": [
+        {
+          "param": "hit",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "priority": 1,
+      "duration": 0.06,
+      "canTransitionToSelf": true
+    },
+    {
+      "from": "Dodge",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "dodging",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "DodgeBack",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "dodging",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    },
+    {
+      "from": "Hit",
+      "to": "Move",
+      "conditions": [
+        {
+          "param": "flinching",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "duration": 0.25
+    }
+  ]
+}

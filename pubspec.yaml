@@ -1,0 +1,104 @@
+name: just_third_person_template
+description: "A third-person 3D game on just_game_engine: run, jump and collect across moving platforms."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # just_graphics_engine needs Flutter GPU as it is in 3.47 (3.47.1 or
+  # newer; it changes between Flutter versions), and Dart 3.12 for private
+  # named parameters. pub holds the game to this Flutter range, so a plain
+  # `flutter pub get` on another Flutter says so; `just upgrade` moves it.
+  sdk: ^3.12.2
+  flutter: ">=3.47.1 <3.48.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The engine: ECS, scenes, input, cameras, audio, and 3D physics on Jolt
+  # (package:just_game_engine/just_game_engine_3d.dart; Jolt is built because of the
+  # hooks section at the end of this file).
+  just_game_engine: ^2.0.0
+  # 3D drawing: models, lights, sky, shadows (Flutter GPU).
+  just_graphics_engine: ^0.2.0
+  # The game's pieces: the character controller, the orbit camera's
+  # controls, pickups, moving platforms, checkpoints.
+  just_third_person_kit: ^0.2.1-beta.1
+  # Building the level: blockout, splines, grid tiles, terrain, scatter.
+  just_world_builder_kit: ^0.2.1-beta.1
+
+dev_dependencies:
+  # The editor and its modules are dev dependencies: only the developer
+  # entry point (lib/main_editor.dart, with lib/editor/) imports them, and a
+  # release build leaves out the native plugins only they bring. Nothing
+  # reachable from lib/main.dart imports them (test/release_imports_test.dart),
+  # main_editor.dart is the game outside a debug build, and
+  # tool/check_release_build.dart checks what a release build contains.
+  # Levels ship as JSON and load through the engine.
+  #
+  # One catch: a package that is only a dev dependency has its own assets
+  # left out of the build, even under `flutter run`. None of these has any.
+
+  # Developer-only scene authoring. With the game's 3D graphics it brings its
+  # 3D side too: models in the Assets dock, picking by triangles, light and
+  # camera aids, inspector sections. The Asset Store is built in: content
+  # it installs lands in packages/{category}/{name}/, editor tools and kits
+  # in plugins/{category}/{name}/, and they register through the generated
+  # lib/editor/store_modules.g.dart and lib/game/store_extensions.g.dart —
+  # see just_store.lock.json.
+  just_game_engine_editor: ^0.2.0
+
+  # Developer-only Animator, a module of the editor above: the animation
+  # state machine the player runs (assets/animators/player.animator.json). What
+  # it saves the engine's AnimatorSystem plays.
+  just_animator_editor: ^0.1.0-beta.1
+
+  # Developer-only Rig Studio, a module of the editor above: the player's rig
+  # and the bone masks its animator's layers play through.
+  just_rig_editor: ^0.1.0-beta.1
+
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # The fake 3D physics engine the tests run the game on.
+  just_physics_engine: ^2.1.0
+
+  # The Asset Store's core, for the test that the generated registries match
+  # just_store.lock.json.
+  just_asset_store: ^0.4.0
+
+  # The `just` tool, pinned so everyone runs the same one on this project
+  # (a global `just` hands over to this version), and its game commands
+  # (`just game …`), whose release checks tool/check_release_*.dart use.
+  just_core_cli: ^0.3.0
+  just_game_engine_cli: ^0.3.0
+
+  # Real mouse and keyboard input for the pointer lock test (Windows).
+  ffi: ^2.2.0
+
+# Jolt Physics, the engine's 3D physics, is compiled into the game only when
+# asked; a 2D game leaves this out and neither builds nor ships it.
+hooks:
+  user_defines:
+    just_jolt:
+      build: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/
+    - assets/scenes/
+    - assets/input/
+    - assets/animators/
+    # The right arm the player waves through (its animator's Wave layer).
+    - assets/masks/
+    - assets/audio/
+    # The world builder demo in level_01: a mesh library, a prefab, terrain.
+    - assets/tiles/
+    - assets/prefabs/
+    # Materials (.material.json): the temple's stone and its variants,
+    # edited in the editor's Material window.
+    - assets/materials/
+    - assets/terrain/level_01/

@@ -1,0 +1,5 @@
+# The Asset Store's generated registries (lib/editor/store_modules.g.dart,
+# lib/game/store_extensions.g.dart) stay LF, also in a Windows checkout
+# (core.autocrlf): the store writes them with LF, so a CRLF copy would show
+# as changed after every install.
+lib/**/*.g.dart text eol=lf

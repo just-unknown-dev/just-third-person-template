@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "space": "mesh",
+  "entries": [
+    {
+      "group": "rightArm"
+    },
+    {
+      "group": "rightHand"
+    }
+  ]
+}

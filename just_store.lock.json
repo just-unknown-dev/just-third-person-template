@@ -1,0 +1,51 @@
+{
+  "generator": "just_asset_store 0.4.0",
+  "items": {
+    "just_animator_editor": {
+      "category": "editors",
+      "kind": "editor-extension",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/plugins/just_animator_editor",
+      "version": "0.1.0-beta.1"
+    },
+    "just_asset_store": {
+      "category": "core",
+      "kind": "editor-extension",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/packages/just_asset_store",
+      "system": true,
+      "version": "0.4.0"
+    },
+    "just_game_engine_editor": {
+      "category": "core",
+      "kind": "editor-extension",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/packages/just_game_engine_editor",
+      "system": true,
+      "version": "0.2.0"
+    },
+    "just_rig_editor": {
+      "category": "editors",
+      "kind": "editor-extension",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/plugins/just_rig_editor",
+      "version": "0.1.0-beta.1"
+    },
+    "just_third_person_kit": {
+      "category": "kits",
+      "kind": "kit",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/plugins/just_third_person_kit",
+      "version": "0.2.1-beta.1"
+    },
+    "just_world_builder_kit": {
+      "category": "kits",
+      "kind": "kit",
+      "origin": "linked",
+      "path": "../../JustGameEngine/just_game_engine_workspace/plugins/just_world_builder_kit",
+      "version": "0.2.1-beta.1"
+    }
+  },
+  "schema": 1,
+  "sources": []
+}

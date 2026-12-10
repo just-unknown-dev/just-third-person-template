@@ -1,0 +1,705 @@
+{
+  "format": "just_inputs",
+  "version": 3,
+  "name": "third_person",
+  "nextId": 136,
+  "settings": {
+    "pressPoint": 0.5,
+    "releaseRatio": 0.75,
+    "holdTime": 0.4,
+    "tapTime": 0.2,
+    "slowTapTime": 0.5,
+    "multiTapDelay": 0.75,
+    "stickDeadzoneMin": 0.125,
+    "stickDeadzoneMax": 0.925,
+    "axisDeadzoneMin": 0.125,
+    "axisDeadzoneMax": 0.925
+  },
+  "players": {
+    "max": 4,
+    "joining": "onJoinAction",
+    "joinActions": [
+      "ui/join"
+    ],
+    "autoJoinFirst": true,
+    "autoSwitch": true
+  },
+  "schemes": [
+    {
+      "name": "Keyboard & Mouse",
+      "group": "KeyboardMouse",
+      "devices": [
+        {
+          "layout": "Keyboard"
+        },
+        {
+          "layout": "Mouse",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "Gamepad",
+      "group": "Gamepad",
+      "devices": [
+        {
+          "layout": "Gamepad"
+        }
+      ]
+    },
+    {
+      "name": "Touch",
+      "group": "Touch",
+      "devices": [
+        {
+          "layout": "OnScreen"
+        },
+        {
+          "layout": "Touchscreen",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "onScreen": [
+    {
+      "id": "moveStick",
+      "kind": "stick",
+      "anchor": [
+        -0.72,
+        0.5
+      ],
+      "size": 0.28,
+      "mode": "floating",
+      "region": [
+        0.0,
+        0.3,
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "id": "lookStick",
+      "kind": "stick",
+      "anchor": [
+        0.55,
+        0.45
+      ],
+      "size": 0.24,
+      "mode": "floating",
+      "region": [
+        0.5,
+        0.3,
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "id": "jump",
+      "kind": "button",
+      "anchor": [
+        0.85,
+        0.25
+      ],
+      "size": 0.16,
+      "label": "JUMP"
+    },
+    {
+      "id": "sprint",
+      "kind": "button",
+      "anchor": [
+        0.85,
+        0.65
+      ],
+      "size": 0.12,
+      "label": "RUN"
+    },
+    {
+      "id": "crouch",
+      "kind": "button",
+      "anchor": [
+        0.85,
+        0.95
+      ],
+      "size": 0.12,
+      "label": "CROUCH"
+    },
+    {
+      "id": "punch",
+      "kind": "button",
+      "anchor": [
+        0.85,
+        -0.2
+      ],
+      "size": 0.14,
+      "label": "PUNCH"
+    },
+    {
+      "id": "kick",
+      "kind": "button",
+      "anchor": [
+        0.85,
+        -0.6
+      ],
+      "size": 0.14,
+      "label": "KICK"
+    },
+    {
+      "id": "dodge",
+      "kind": "button",
+      "anchor": [
+        0.6,
+        -0.72
+      ],
+      "size": 0.13,
+      "label": "DODGE"
+    }
+  ],
+  "maps": [
+    {
+      "id": "m1",
+      "name": "player",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a2",
+          "name": "move",
+          "type": "vector2",
+          "bindings": [
+            {
+              "id": "b3",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "composite": "2DVector",
+              "name": "WASD",
+              "params": {
+                "mode": "digitalNormalized"
+              },
+              "parts": [
+                {
+                  "id": "b4",
+                  "part": "up",
+                  "path": "<Keyboard>/w"
+                },
+                {
+                  "id": "b5",
+                  "part": "down",
+                  "path": "<Keyboard>/s"
+                },
+                {
+                  "id": "b6",
+                  "part": "left",
+                  "path": "<Keyboard>/a"
+                },
+                {
+                  "id": "b7",
+                  "part": "right",
+                  "path": "<Keyboard>/d"
+                }
+              ]
+            },
+            {
+              "id": "b8",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "composite": "2DVector",
+              "name": "Arrows",
+              "params": {
+                "mode": "digitalNormalized"
+              },
+              "parts": [
+                {
+                  "id": "b9",
+                  "part": "up",
+                  "path": "<Keyboard>/upArrow"
+                },
+                {
+                  "id": "b10",
+                  "part": "down",
+                  "path": "<Keyboard>/downArrow"
+                },
+                {
+                  "id": "b11",
+                  "part": "left",
+                  "path": "<Keyboard>/leftArrow"
+                },
+                {
+                  "id": "b12",
+                  "part": "right",
+                  "path": "<Keyboard>/rightArrow"
+                }
+              ]
+            },
+            {
+              "id": "b13",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/leftStick"
+            },
+            {
+              "id": "b14",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/dpad"
+            },
+            {
+              "id": "b15",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/moveStick"
+            }
+          ]
+        },
+        {
+          "id": "a16",
+          "name": "jump",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b17",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/space"
+            },
+            {
+              "id": "b20",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonSouth"
+            },
+            {
+              "id": "b21",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/jump"
+            }
+          ]
+        },
+        {
+          "id": "a101",
+          "name": "sprint",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b102",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/leftShift"
+            },
+            {
+              "id": "b103",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/leftStickPress"
+            },
+            {
+              "id": "b104",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/sprint"
+            }
+          ]
+        },
+        {
+          "id": "a117",
+          "name": "crouch",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b118",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/c"
+            },
+            {
+              "id": "b119",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/leftCtrl"
+            },
+            {
+              "id": "b120",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/rightStickPress"
+            },
+            {
+              "id": "b121",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/crouch"
+            }
+          ]
+        },
+        {
+          "id": "a122",
+          "name": "punch",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b123",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/j"
+            },
+            {
+              "id": "b124",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Mouse>/leftButton"
+            },
+            {
+              "id": "b125",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonWest"
+            },
+            {
+              "id": "b126",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/punch"
+            }
+          ]
+        },
+        {
+          "id": "a127",
+          "name": "kick",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b128",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/k"
+            },
+            {
+              "id": "b129",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Mouse>/rightButton"
+            },
+            {
+              "id": "b130",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonNorth"
+            },
+            {
+              "id": "b131",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/kick"
+            }
+          ]
+        },
+        {
+          "id": "a132",
+          "name": "dodge",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b133",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/l"
+            },
+            {
+              "id": "b134",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonEast"
+            },
+            {
+              "id": "b135",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/dodge"
+            }
+          ]
+        },
+        {
+          "id": "a105",
+          "name": "zoom",
+          "type": "axis",
+          "bindings": [
+            {
+              "id": "b106",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "composite": "1DAxis",
+              "name": "Zoom keys",
+              "parts": [
+                {
+                  "id": "b107",
+                  "part": "negative",
+                  "path": "<Keyboard>/f"
+                },
+                {
+                  "id": "b108",
+                  "part": "positive",
+                  "path": "<Keyboard>/r"
+                }
+              ]
+            },
+            {
+              "id": "b109",
+              "groups": [
+                "Gamepad"
+              ],
+              "composite": "1DAxis",
+              "name": "Shoulders",
+              "parts": [
+                {
+                  "id": "b110",
+                  "part": "negative",
+                  "path": "<Gamepad>/leftShoulder"
+                },
+                {
+                  "id": "b111",
+                  "part": "positive",
+                  "path": "<Gamepad>/rightShoulder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a112",
+          "name": "look",
+          "type": "vector2",
+          "passThrough": true,
+          "displayName": "Look",
+          "rebindable": false,
+          "bindings": [
+            {
+              "id": "b113",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Mouse>/delta"
+            }
+          ]
+        },
+        {
+          "id": "a114",
+          "name": "lookStick",
+          "type": "vector2",
+          "displayName": "Look (stick)",
+          "bindings": [
+            {
+              "id": "b115",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/rightStick"
+            },
+            {
+              "id": "b116",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/lookStick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m22",
+      "name": "ui",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a23",
+          "name": "pause",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b24",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/escape"
+            },
+            {
+              "id": "b25",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/start"
+            },
+            {
+              "id": "b26",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/pause"
+            }
+          ]
+        },
+        {
+          "id": "a27",
+          "name": "navigate",
+          "type": "vector2",
+          "rebindable": false,
+          "bindings": [
+            {
+              "id": "b28",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/dpad"
+            },
+            {
+              "id": "b29",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/leftStick"
+            },
+            {
+              "id": "b30",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "composite": "2DVector",
+              "name": "Arrows",
+              "params": {
+                "mode": "digitalNormalized"
+              },
+              "parts": [
+                {
+                  "id": "b31",
+                  "part": "up",
+                  "path": "<Keyboard>/upArrow"
+                },
+                {
+                  "id": "b32",
+                  "part": "down",
+                  "path": "<Keyboard>/downArrow"
+                },
+                {
+                  "id": "b33",
+                  "part": "left",
+                  "path": "<Keyboard>/leftArrow"
+                },
+                {
+                  "id": "b34",
+                  "part": "right",
+                  "path": "<Keyboard>/rightArrow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a35",
+          "name": "submit",
+          "type": "button",
+          "rebindable": false,
+          "bindings": [
+            {
+              "id": "b36",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonSouth"
+            },
+            {
+              "id": "b37",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/enter"
+            },
+            {
+              "id": "b38",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/space"
+            }
+          ]
+        },
+        {
+          "id": "a39",
+          "name": "cancel",
+          "type": "button",
+          "rebindable": false,
+          "bindings": [
+            {
+              "id": "b40",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/buttonEast"
+            },
+            {
+              "id": "b41",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/backspace"
+            }
+          ]
+        },
+        {
+          "id": "a42",
+          "name": "join",
+          "type": "button",
+          "rebindable": false,
+          "interactions": [
+            {
+              "type": "hold",
+              "params": {
+                "duration": 0.6
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "id": "b43",
+              "path": "<Gamepad>/start"
+            },
+            {
+              "id": "b44",
+              "path": "<Gamepad>/buttonSouth"
+            },
+            {
+              "id": "b45",
+              "path": "<Keyboard>/enter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

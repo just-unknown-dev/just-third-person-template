@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "name": "NPC",
+  "sceneFormat": 11,
+  "entities": [
+    {
+      "id": "npc",
+      "name": "NPC",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {
+              "JGE_Coral": "assets/materials/npc_teal.material.json"
+            },
+            "castShadows": true,
+            "visible": true
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "AnimatorComponent",
+          "fields": {
+            "graphPath": "assets/animators/npc.animator.json",
+            "enabled": true,
+            "faceVelocity": false,
+            "applyRootMotion": false
+          }
+        },
+        {
+          "type": "LookAt3DComponent",
+          "fields": {
+            "target": {
+              "name": "Player"
+            },
+            "bones": [],
+            "clampDegrees": 60.0,
+            "maxAngleDegrees": 110.0,
+            "maxDistance": 6.0,
+            "smoothing": 0.15,
+            "weight": 1.0,
+            "weightParam": "",
+            "order": 0
+          }
+        },
+        {
+          "type": "Npc3DComponent",
+          "fields": {
+            "wanderRadius": 3.0,
+            "walkSpeed": 1.2,
+            "pause": 3.0,
+            "greetDistance": 4.0
+          }
+        }
+      ]
+    }
+  ]
+}

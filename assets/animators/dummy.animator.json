@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entry": "Idle",
+  "parameters": [],
+  "states": [
+    {
+      "name": "Idle",
+      "clip": "assets/models/player.glb#idle",
+      "x": 0.0,
+      "y": 0.0
+    }
+  ],
+  "transitions": []
+}
